@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет YAKUTZA.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Профиль — YAKUTZA</title>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yakutza_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (prefersDark ? 'dark' : 'light');
+
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0E0E' : '#FFFFFF');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <div class="account-layout" id="accountLayout">
+
+    <!-- ===== ГОСТЬ ===== -->
+    <div class="account-guest" id="accountGuest" style="display:none">
+      <h1>Личный кабинет</h1>
+      <p>Войдите, чтобы просматривать заказы и управлять профилем.</p>
+      <button class="auth-submit" id="guestLoginBtn" type="button" style="max-width:280px;margin:0 auto">Войти</button>
+    </div>
+
+    <!-- ===== АВТОРИЗОВАННЫЙ ===== -->
+    <div id="accountUser" style="display:none">
+      <div class="account-header">
+        <div>
+          <p class="account-hello">Добро пожаловать</p>
+          <h1 id="userName">Пользователь</h1>
+          <p class="account-email" id="userEmail"></p>
+        </div>
+        <button class="logout-btn" id="logoutBtn" type="button">Выйти</button>
+      </div>
+
+      <div class="account-tabs">
+        <div class="account-tab active" data-tab="profile">Профиль</div>
+        <div class="account-tab" data-tab="orders">Заказы</div>
+      </div>
+
+      <div class="account-panel" id="panelProfile">
+        <h3>Данные профиля</h3>
+        <form id="profileForm">
+          <div class="form-field">
+            <label for="profileName">Имя</label>
+            <input type="text" id="profileName" required>
+          </div>
+          <div class="form-field">
+            <label for="profileEmail">Email</label>
+            <input type="email" id="profileEmail" required>
+          </div>
+          <button type="submit" class="auth-submit">Сохранить</button>
+          <p class="auth-msg" id="profileMsg"></p>
+        </form>
+      </div>
+
+      <div class="account-panel" id="panelOrders" style="display:none">
+        <h3>История заказов</h3>
+        <p class="account-empty">У вас пока нет заказов.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-overlays"></div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>

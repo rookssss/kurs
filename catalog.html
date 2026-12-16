@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог YAKUTZA — одежда, аксессуары и украшения с северным характером.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Каталог — YAKUTZA</title>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yakutza_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (prefersDark ? 'dark' : 'light');
+
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0E0E' : '#FFFFFF');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <div class="catalog-layout">
+
+    <!-- ===== ФИЛЬТРЫ ===== -->
+    <aside class="filters">
+      <h3>Категория</h3>
+      <div class="filter-group" id="filterCategory">
+  <label><input type="checkbox" value="clothing"> Одежда</label>
+  <label><input type="checkbox" value="new"> Новинки</label>
+</div>
+
+<div class="filter-group" id="filterSize">
+  <label><input type="checkbox" value="S"> S</label>
+  <label><input type="checkbox" value="M"> M</label>
+  <label><input type="checkbox" value="L"> L</label>
+  <label><input type="checkbox" value="XL"> XL</label>
+</div>
+
+      <h3>Цена, ₽</h3>
+      <div class="price-inputs">
+        <input type="number" id="priceMin" placeholder="от" min="0">
+        <span>—</span>
+        <input type="number" id="priceMax" placeholder="до" min="0">
+      </div>
+
+      <button class="reset-filters" id="resetFilters" type="button">Сбросить</button>
+    </aside>
+
+    <!-- ===== ОСНОВНОЙ БЛОК ===== -->
+    <main class="catalog-main">
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-title" id="catalogTitle" style="padding:0;border:none;margin:0">Каталог</h2>
+          <p class="results-count" id="resultsCount" style="margin-top:.4rem"></p>
+        </div>
+        <div class="catalog-toolbar">
+          <select class="sort-select" id="sortSelect" aria-label="Сортировка">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Цена ↑</option>
+            <option value="price-desc">Цена ↓</option>
+            <option value="name-asc">Название А–Я</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid catalog-grid" id="catalogGrid"></div>
+      <p class="catalog-empty" id="catalogEmpty" style="display:none">Ничего не найдено</p>
+    </main>
+
+  </div>
+
+  <div id="site-footer"></div>
+  <div id="site-overlays"></div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>

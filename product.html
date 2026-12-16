@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карточка товара YAKUTZA.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Товар — YAKUTZA</title>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yakutza_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (prefersDark ? 'dark' : 'light');
+
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0E0E0E' : '#FFFFFF');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="product-layout" id="productLayout">
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <section class="product-gallery">
+      <div class="gallery-main" id="galleryMain">[Фото товара]</div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </section>
+
+    <!-- ===== ИНФОРМАЦИЯ ===== -->
+    <section class="product-info">
+      <p class="product-category" id="productCategory">Одежда</p>
+      <h1 class="product-title" id="productTitle">Название товара</h1>
+      <p class="product-price" id="productPrice">0 ₽</p>
+
+<div class="product-colors" id="productColors" style="display:none">
+  <p class="colors-label">Цвет: <span id="selectedColorLabel"></span></p>
+  <div class="colors-list" id="colorsList"></div>
+</div>
+
+<div class="product-sizes">
+
+      <div class="product-sizes">
+        <p class="sizes-label">Размер:</p>
+        <div class="sizes-list" id="sizesList"></div>
+      </div>
+
+      <button class="product-add-btn" id="productAddBtn" type="button">В корзину</button>
+
+      <div class="product-description">
+        <h3>Описание</h3>
+        <p id="productDescription">Описание товара.</p>
+      </div>
+
+      <div class="product-meta">
+        <details>
+          <summary>Состав и уход</summary>
+          <p>100% хлопок. Ручная стирка при 30°. Не отбеливать.</p>
+        </details>
+        <details>
+          <summary>Доставка и возврат</summary>
+          <p>Доставка по России 3–7 дней. Возврат в течение 14 дней.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="site-overlays"></div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
